@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SEO Creator</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
+.container{max-width:650px;margin:auto}
+h1{color:#65e6bd;text-align:center}
+p{text-align:center;color:#b8c4d5}
+.card{background:#1d293b;padding:20px;border-radius:15px;margin-top:20px}
+label{display:block;margin:15px 0 8px}
+input,select{width:100%;padding:13px;border:0;border-radius:8px;background:#334155;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#12b886;color:#071b16;font-size:17px;font-weight:bold}
+.result{white-space:pre-wrap;background:#334155;padding:13px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
+.copy{background:#475569;color:white}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>🚀 AI SEO Creator</h1>
+<p>YouTube & Instagram SEO Assistant</p>
+
+<div class="card">
+<label>Enter Your Video Topic</label>
+<input id="topic" placeholder="Example: Mantis Shrimp Punch">
+
+<label>Select Platform</label>
+<select id="platform">
+<option>YouTube Shorts</option>
+<option>YouTube Long Video</option>
+<option>Instagram Reels</option>
+</select>
+
+<label>Content Language</label>
+<select id="language">
+<option>English</option>
+<option>Hindi</option>
+</select>
+
+<button onclick="generate()">Generate SEO Package</button>
+</div>
+
+<div class="card" id="output" style="display:none">
+<h3>SEO Results</h3>
+<div id="results"></div>
+<button class="copy" onclick="copyAll()">Copy All Results</button>
+</div>
+</div>
+
+<script>
+let finalText="";
+
+function generate(){
+const topic=document.getElementById("topic").value.trim();
+const platform=document.getElementById("platform").value;
+const lang=document.getElementById("language").value;
+
+if(!topic){alert("Please enter a video topic!");return;}
+
+const title=topic+" | Amazing Facts You Need to Know!";
+const description=`Discover the fascinating world of ${topic}!
+
+Watch this interesting video to learn more about ${topic}.
+
+Follow for more amazing wildlife, nature and educational videos!
+
+#${topic.replace(/[^a-zA-Z0-9]/g,"")} #Shorts #Nature #Wildlife #Facts`;
+
+const hashtags=`#${topic.replace(/[^a-zA-Z0-9]/g,"")} #Shorts #Wildlife #Nature #AmazingFacts`;
+
+const tags=[topic,topic+" facts",topic+" explained","wildlife facts","nature documentary","amazing facts","educational video","animal facts"].join(", ");
+
+const caption=`Did you know this about ${topic}? 🌍
+
+Discover something amazing today! Follow for more fascinating facts.
+
+${hashtags}`;
+
+const data=[
+["Platform",platform],
+["Title",title],
+["Description",description],
+["Hashtags",hashtags],
+["YouTube Search Tags",tags],
+["Instagram Caption",caption]
+];
+
+finalText=data.map(x=>x[0]+"\n"+x[1]).join("\n\n");
+document.getElementById("results").innerHTML=data.map((x,i)=>`
+<h3>${x[0]}</h3>
+<div class="result">${escapeHTML(x[1])}</div>
+<button class="copy" onclick="copyItem(${i})">Copy ${x[0]}</button>
+`).join("");
+document.getElementById("output").style.display="block";
+}
+
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function copyItem(i){
+const blocks=document.querySelectorAll(".result");
+navigator.clipboard.writeText(blocks[i].innerText);
+alert("Copied!");
+}
+
+function copyAll(){
+navigator.clipboard.writeText(finalText);
+alert("All results copied!");
+}
+</script>
+</body>
+</html>
