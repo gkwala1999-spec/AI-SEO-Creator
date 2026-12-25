@@ -3,402 +3,847 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>AI SEO Creator PRO</title>
+<title>AI SEO Creator PRO - Final Edition</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;padding:16px;background:#101827;color:#f8fafc;
- font-family:Arial,sans-serif
+  margin:0;
+  padding:16px;
+  background:#101827;
+  color:#f8fafc;
+  font-family:Arial,sans-serif;
 }
+
 .container{
- max-width:850px;margin:auto;background:#1d293b;
- padding:22px;border-radius:18px
+  max-width:850px;
+  margin:auto;
+  background:#1d293b;
+  padding:22px;
+  border-radius:16px;
 }
-header{text-align:center;padding:12px 0 22px}
-h1{color:#55d6be;margin-bottom:8px}
-.sub{color:#aab8ca;font-size:13px}
-label{display:block;margin:15px 0 6px;font-weight:bold}
+
+h1{
+  text-align:center;
+  color:#55d6be;
+  margin-bottom:5px;
+}
+
+.subtitle{
+  text-align:center;
+  color:#aab8ca;
+  font-size:13px;
+  margin-bottom:25px;
+}
+
+label{
+  display:block;
+  margin-top:16px;
+  font-weight:bold;
+  color:#e2e8f0;
+}
+
 input,textarea,select{
- width:100%;padding:13px;background:#334155;
- color:white;border:1px solid #475569;border-radius:9px;
- font-size:15px
+  width:100%;
+  padding:13px;
+  margin-top:8px;
+  border:1px solid #475569;
+  border-radius:9px;
+  background:#334155;
+  color:white;
+  font-size:15px;
+  outline:none;
 }
-textarea{resize:vertical}
+
+textarea{
+  resize:vertical;
+  line-height:1.5;
+}
+
+input:focus,textarea:focus,select:focus{
+  border-color:#55d6be;
+}
+
 button{
- width:100%;padding:13px;border:0;border-radius:9px;
- background:#10b99a;color:#071b18;font-weight:bold;
- font-size:15px;cursor:pointer;margin-top:12px
+  width:100%;
+  padding:14px;
+  margin-top:18px;
+  border:0;
+  border-radius:9px;
+  background:#10b99a;
+  color:#071b18;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
 }
-button:disabled{opacity:.5}
-.secondary{background:#334155;color:white}
+
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+.secondary{
+  background:#334155;
+  color:white;
+}
+
 .section{
- background:#0d1726;border:1px solid #29394e;
- padding:15px;border-radius:12px;margin-top:15px
+  background:#0d1726;
+  padding:15px;
+  border-radius:11px;
+  margin-top:16px;
+  border:1px solid #29394e;
 }
-.section h2{font-size:17px;color:#55d6be;margin:0 0 12px}
+
+.section h2{
+  color:#55d6be;
+  font-size:17px;
+  margin:0 0 12px;
+}
+
 .result{
- white-space:pre-wrap;overflow-wrap:anywhere;
- line-height:1.65;color:#e2e8f0;font-size:14px
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.7;
+  color:#e2e8f0;
+  font-size:14px;
 }
-.copy{background:#334155;color:white}
-#status{color:#ffd166;font-size:13px;line-height:1.5}
-.note{font-size:12px;color:#aab8ca;line-height:1.5}
-.score{color:#ffd166;font-size:13px;margin-top:8px}
-footer{text-align:center;color:#8293a9;font-size:12px;padding:20px}
+
+.copy{
+  background:#334155;
+  color:white;
+  margin-top:12px;
+}
+
+#status{
+  color:#ffd166;
+  line-height:1.5;
+  font-size:13px;
+  margin-top:12px;
+}
+
+.small{
+  color:#aab8ca;
+  font-size:12px;
+  line-height:1.5;
+}
+
+.note{
+  background:#14283a;
+  border-left:3px solid #55d6be;
+  padding:12px;
+  border-radius:7px;
+  color:#cbd5e1;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:16px;
+}
+
+footer{
+  text-align:center;
+  color:#94a3b8;
+  font-size:12px;
+  margin-top:25px;
+}
+
+@media(max-width:500px){
+  body{padding:9px}
+  .container{padding:15px}
+  h1{font-size:23px}
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
 
-<header>
 <h1>AI SEO Creator PRO</h1>
-<p class="sub">Wildlife • Nature • YouTube • Instagram</p>
-</header>
 
-<label>Video Topic</label>
-<input id="topic" placeholder="Example: Mantis Shrimp">
+<p class="subtitle">
+Complete YouTube & Instagram Wildlife SEO Generator
+</p>
 
-<label>Video Facts</label>
-<textarea id="facts" rows="5"
-placeholder="Write accurate facts about your video..."></textarea>
+<label for="topic">Video Topic *</label>
+<input
+  id="topic"
+  type="text"
+  placeholder="Example: Mantis Shrimp"
+  maxlength="100"
+>
 
-<label>Video Platform</label>
+<label for="facts">Animal Facts / Video Information *</label>
+<textarea
+  id="facts"
+  rows="6"
+  maxlength="3000"
+  placeholder="Enter accurate facts about your animal or video. Add important behavior, abilities and interesting details."
+></textarea>
+
+<p class="small">
+Tip: Add 3–6 accurate facts. Better information helps create more relevant SEO content.
+</p>
+
+<label for="platform">Platform</label>
 <select id="platform">
-<option value="shorts">YouTube Shorts</option>
-<option value="long">YouTube Long Video</option>
-<option value="instagram">Instagram Reels</option>
-<option value="both">YouTube + Instagram</option>
+  <option value="shorts">YouTube Shorts</option>
+  <option value="long">YouTube Long Video</option>
+  <option value="instagram">Instagram Reels</option>
+  <option value="both">YouTube Shorts + Instagram Reels</option>
 </select>
 
-<label>Output Language</label>
+<label for="language">Language</label>
 <select id="language">
-<option value="English">English</option>
-<option value="Hindi">Hindi</option>
+  <option value="English">English</option>
+  <option value="Hindi">Hindi</option>
 </select>
 
-<label>Title Style</label>
+<label for="style">Title Style</label>
 <select id="style">
-<option value="curiosity">High Curiosity</option>
-<option value="documentary">Wildlife Documentary</option>
-<option value="educational">Educational</option>
-<option value="mystery">Mystery & Surprise</option>
+  <option value="curiosity">High Curiosity</option>
+  <option value="documentary">Wildlife Documentary</option>
+  <option value="educational">Educational</option>
+  <option value="mystery">Mystery & Discovery</option>
 </select>
 
-<button id="generate">Generate Complete SEO</button>
-<p id="status">Enter your topic and facts to begin.</p>
+<button id="generateBtn">Generate Complete SEO</button>
+
+<p id="status" aria-live="polite">
+Enter your topic and facts to generate SEO.
+</p>
 
 <div id="results"></div>
-<button class="secondary" id="copyAll">Copy All Results</button>
 
-<footer>PRO SEO Builder • Check facts before publishing</footer>
+<button class="secondary" id="copyAll">
+Copy All Results
+</button>
+
+<button class="secondary" id="resetBtn">
+Clear All
+</button>
+
+<div class="note">
+<strong>Important:</strong> This tool uses topic-based and fact-based
+templates and rules. Its score is an estimated content-quality score,
+not a real YouTube CTR prediction or ranking guarantee.
+Always verify animal facts before publishing.
+</div>
+
+<footer>
+AI SEO Creator PRO · Final Edition
+</footer>
+
 </div>
 
 <script>
+"use strict";
+
 const $ = id => document.getElementById(id);
-let latestResult = '';
+
+let latestResults = "";
 
 function clean(value){
- return value.trim().replace(/\s+/g,' ').slice(0,1500);
+  return String(value || "")
+    .replace(/\s+/g," ")
+    .trim();
 }
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;',
- '"':'&quot;',"'":'&#39;'
- })[c]);
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
 }
 
-function getFeature(facts){
- const f=facts.toLowerCase();
-
- const rules=[
-  [/cavitation|bubble|shockwave/,'underwater shockwaves'],
-  [/punch|strike|smash/,'incredible punching power'],
-  [/venom|poison/,'powerful venom'],
-  [/camouflage|disguise/,'amazing camouflage'],
-  [/eyesight|vision|eyes/,'remarkable eyesight'],
-  [/speed|fast|quick/,'incredible speed'],
-  [/glow|light|bioluminescen/,'natural glowing ability'],
-  [/migration|travel|journey/,'extraordinary journey'],
-  [/egg|laying/,'unusual egg-laying behavior'],
-  [/wing|fly|flight/,'amazing flying ability'],
-  [/underwater|water/,'underwater survival'],
-  [/shell|armor/,'protective body armor'],
-  [/hunting|predator|hunt/,'remarkable hunting skills'],
-  [/regenerat|regrow/,'amazing regeneration ability']
- ];
-
- for(const [pattern,feature] of rules){
-  if(pattern.test(f)) return feature;
- }
- return 'fascinating survival abilities';
+function titleCase(text){
+  return clean(text)
+    .toLowerCase()
+    .replace(/\b[a-z]/g, letter => letter.toUpperCase());
 }
 
-function getTitles(topic,feature,language,style,platform){
- let titles=[];
-
- if(language==='Hindi'){
-  titles=[
-   `${topic}: प्रकृति का हैरान कर देने वाला रहस्य!`,
-   `इस ${topic} की अनोखी ताकत देखकर चौंक जाओगे!`,
-   `${topic} के बारे में यह बात शायद नहीं जानते!`,
-   `प्रकृति का यह जीव इतना खास क्यों है?`,
-   `${topic} की अद्भुत दुनिया का सच!`,
-   `इस जीव की सबसे अनोखी खासियत!`,
-   `${topic}: कुदरत का अद्भुत अजूबा!`,
-   `क्या आपने कभी ऐसा जीव देखा है?`,
-   `${topic} का छिपा हुआ रहस्य!`,
-   `इस जीव की दुनिया है बेहद अनोखी!`
-  ];
- }else{
-  const curiosity=[
-   `This ${topic} Has an Incredible Secret!`,
-   `You Won't Believe What This ${topic} Can Do!`,
-   `The Hidden World of the ${topic}!`,
-   `This ${topic} Is More Amazing Than You Think!`,
-   `The Incredible ${feature} of the ${topic}!`,
-   `What Makes the ${topic} So Extraordinary?`,
-   `Meet One of Nature's Most Fascinating Creatures!`,
-   `The Amazing Truth About the ${topic}!`,
-   `A Wildlife Mystery You Need to Discover!`,
-   `Nature's Incredible ${topic}: Explained!`
-  ];
-
-  const documentary=[
-   `${topic}: An Extraordinary Marine Creature`,
-   `Inside the Fascinating World of the ${topic}`,
-   `The Natural History of the ${topic}`,
-   `How the ${topic} Survives in the Wild`,
-   `Discover the Remarkable ${topic}`,
-   `The Science Behind the ${topic}`,
-   `A Closer Look at the ${topic}`,
-   `The Remarkable Behavior of the ${topic}`,
-   `Understanding the ${topic}`,
-   `The Secret Life of the ${topic}`
-  ];
-
-  const educational=[
-   `${topic} Facts You Should Know`,
-   `How Does the ${topic} Really Work?`,
-   `5 Amazing Facts About the ${topic}`,
-   `What Makes the ${topic} Unique?`,
-   `The Science of the ${topic}`,
-   `How the ${topic} Survives`,
-   `The Most Interesting ${topic} Facts`,
-   `Why Is the ${topic} So Special?`,
-   `Everything to Know About the ${topic}`,
-   `Discover How the ${topic} Lives`
-  ];
-
-  const mystery=[
-   `The Strange Secret Behind the ${topic}`,
-   `What Makes the ${topic} So Mysterious?`,
-   `The Hidden Ability of the ${topic}`,
-   `This Creature Has a Surprising Secret!`,
-   `The Unexpected World of the ${topic}`,
-   `A Mystery Hidden Beneath the Ocean`,
-   `The Incredible Secret Nature Created`,
-   `Why Scientists Find the ${topic} Fascinating`,
-   `The Amazing Mystery of the ${topic}`,
-   `You Never Knew This About the ${topic}`
-  ];
-
-  titles=style==='documentary'?documentary:
-         style==='educational'?educational:
-         style==='mystery'?mystery:curiosity;
- }
-
- if(platform==='shorts'){
-  titles=titles.map(t=>t+' #Shorts');
- }
-
- return [...new Set(titles)];
+function hashtagName(text){
+  return clean(text)
+    .replace(/[^a-zA-Z0-9]/g,"");
 }
 
-function scoreTitle(title,topic,feature){
- let score=0;
- const t=title.toLowerCase();
-
- if(t.includes(topic.toLowerCase())) score+=25;
- if(t.length>=35 && t.length<=75) score+=20;
- if(t.length>85) score-=10;
- if(/secret|hidden|incredible|amazing|surprising|mystery/i.test(t)) score+=20;
- if(t.toLowerCase().includes(feature.toLowerCase())) score+=20;
- if(/explained|facts|science/i.test(t)) score+=10;
- if((t.match(/!/g)||[]).length>2) score-=5;
-
- return Math.max(0,Math.min(100,score));
+function getSentences(facts){
+  return clean(facts)
+    .split(/(?<=[.!?।])\s+/)
+    .map(x => x.trim())
+    .filter(x => x.length > 15);
 }
 
-function makeHashtag(topic){
- return topic.replace(/[^a-zA-Z0-9]/g,'');
+function getKeywords(topic,facts){
+  const ignored = new Set([
+    "this","that","with","from","have","their","they",
+    "them","about","into","when","where","which","what",
+    "while","some","many","more","most","very","also",
+    "your","yourself","because","through","there","these",
+    "those","than","then","over","under","after","before",
+    "into","being","does","with","will","would","could",
+    "should","about","video","animal","creature","nature",
+    "the","and","for","are","was","were","its","his",
+    "her","has","had","can","you","one","out","not"
+  ]);
+
+  const words = clean(topic + " " + facts)
+    .toLowerCase()
+    .match(/[a-z]{4,}/g) || [];
+
+  const counts = {};
+
+  words.forEach(word => {
+    if(!ignored.has(word)){
+      counts[word] = (counts[word] || 0) + 1;
+    }
+  });
+
+  return Object.keys(counts)
+    .sort((a,b) => counts[b] - counts[a])
+    .slice(0,12);
 }
 
-function createSEO(topic,facts,platform,language,style){
- const feature=getFeature(facts);
- const titles=getTitles(topic,feature,language,style,platform);
- const ranked=titles.map(title=>({
-  title,score:scoreTitle(title,topic,feature)
- })).sort((a,b)=>b.score-a.score);
+function getFeature(facts,language){
+  const sentences = getSentences(facts);
 
- const isHindi=language==='Hindi';
- const factText=facts || (
-  isHindi?'इस जीव की अनोखी विशेषताओं को जानिए।':
-  `Discover the fascinating world of ${topic}.`
- );
-
- const description=isHindi
-  ? `${topic} की अद्भुत दुनिया में आपका स्वागत है! 🌿\n\n${factText}\n\nइस वीडियो में जानिए इस जीव की खासियतें और प्रकृति में इसकी भूमिका।\n\nऐसे ही रोचक Wildlife Facts के लिए चैनल को Subscribe करें!`
-  : `Discover the fascinating world of ${topic}! 🌍\n\n${factText}\n\nExplore the remarkable behavior, natural abilities and fascinating world of this creature. This video brings you closer to the wonders of wildlife and nature.\n\nSubscribe for more wildlife discoveries, animal facts and nature documentaries!`;
-
- const tag=makeHashtag(topic);
-
- const youtubeHashtags=[
-  '#'+tag,'#Wildlife','#AnimalFacts',
-  '#Nature','#NatureDocumentary'
- ];
-
- if(platform==='shorts') youtubeHashtags.push('#Shorts');
- if(platform==='long') youtubeHashtags.push('#WildlifeDocumentary');
-
- const instagramHashtags=[
-  '#'+tag,'#Wildlife','#OceanLife',
-  '#NatureReels','#AnimalLovers'
- ];
-
- const searchTags=[
-  topic,topic+' facts',topic+' documentary',
-  topic+' animal','wildlife facts',
-  'amazing animal facts','nature documentary',
-  'animal behavior','wildlife video',
-  'nature facts','educational wildlife',
-  'animal world'
- ];
-
- const caption=isHindi
-  ? `क्या आपने ${topic} के बारे में यह बात पहले सुनी थी? 😲🌿\n\n${factText}\n\nऐसे ही अद्भुत Wildlife Facts के लिए Follow करें और इस वीडियो को प्रकृति पसंद करने वाले दोस्त के साथ शेयर करें!`
-  : `Have you ever discovered something this fascinating about ${topic}? 😲🌿\n\n${factText}\n\nFollow for more incredible wildlife discoveries. Share this video with someone who loves nature!`;
-
- const hook=isHindi
-  ? `क्या आप जानते हैं ${topic} की सबसे अनोखी बात क्या है?`
-  : `What makes the ${topic} so extraordinary?`;
-
- const cta=isHindi
-  ? 'ऐसे ही अनोखे जीवों के बारे में जानने के लिए Follow और Subscribe करें!'
-  : 'Follow and subscribe for more incredible wildlife discoveries!';
-
- const pinned=isHindi
-  ? `आपको ${topic} की कौन-सी बात सबसे ज्यादा हैरान करने वाली लगी? कमेंट करें! 👇`
-  : `What surprised you most about the ${topic}? Tell us in the comments! 👇`;
-
- return {
-  titles,ranked,description,
-  youtubeHashtags:youtubeHashtags.join(' '),
-  instagramHashtags:instagramHashtags.join(' '),
-  searchTags:searchTags.join(', '),
-  caption,hook,cta,pinned,feature
- };
-}
-
-function section(title,value,index,extra=''){
- return `
- <div class="section">
-  <h2>${escapeHTML(title)}</h2>
-  <div class="result" id="result${index}">${escapeHTML(value)}</div>
-  ${extra}
-  <button class="copy" data-copy="${index}">Copy ${escapeHTML(title)}</button>
- </div>`;
-}
-
-$('generate').onclick=()=>{
- const topic=clean($('topic').value);
- const facts=clean($('facts').value);
- const platform=$('platform').value;
- const language=$('language').value;
- const style=$('style').value;
-
- if(!topic){
-  alert('Please enter your video topic.');
-  return;
- }
-
- $('status').textContent='Generating your SEO package...';
-
- try{
-  const data=createSEO(topic,facts,platform,language,style);
-  const isYouTube=platform!=='instagram';
-  const isInstagram=platform!=='shorts' && platform!=='long';
-
-  const sections=[];
-
-  if(isYouTube){
-   sections.push([
-    '10 YouTube Title Ideas',
-    data.titles.map((t,i)=>(i+1)+'. '+t).join('\n')
-   ]);
-
-   sections.push([
-    'Best Title Recommendation',
-    data.ranked[0].title+
-    '\n\nEstimated rule-based score: '+
-    data.ranked[0].score+'/100\n\nThis is a template score, not a measured CTR prediction.'
-   ]);
-
-   sections.push(['YouTube SEO Description',data.description]);
-   sections.push(['YouTube Hashtags',data.youtubeHashtags]);
-   sections.push(['YouTube Search Tags',data.searchTags]);
+  if(sentences.length){
+    return sentences[0].replace(/[.!?।]+$/,"");
   }
 
-  if(isInstagram){
-   sections.push(['Instagram SEO Caption',data.caption]);
-   sections.push(['Instagram Hashtags',data.instagramHashtags]);
+  return language === "Hindi"
+    ? "इस जीव की अनोखी विशेषताएं"
+    : "the fascinating features of this creature";
+}
+
+function getBestFact(facts,language){
+  const sentences = getSentences(facts);
+
+  if(!sentences.length){
+    return language === "Hindi"
+      ? "इस जीव की अनोखी दुनिया को जानिए।"
+      : "Discover the fascinating world of this creature.";
   }
 
-  sections.push(['Video Hook',data.hook]);
-  sections.push(['Call To Action',data.cta]);
-  sections.push(['Pinned Comment',data.pinned]);
+  return sentences
+    .slice()
+    .sort((a,b) => b.length - a.length)[0];
+}
 
-  latestResult=sections.map(([a,b])=>a+'\n'+b).join('\n\n');
+function makeTitles(topic,facts,language,style,platform){
+  const name = titleCase(topic);
+  const feature = getFeature(facts,language);
+  const bestFact = getBestFact(facts,language);
+  const shortFact = bestFact.length > 85
+    ? bestFact.slice(0,82).trim() + "..."
+    : bestFact;
 
-  $('results').innerHTML=sections.map(
-   ([a,b],i)=>section(a,b,i)
-  ).join('');
+  let titles;
 
-  $('status').textContent='SEO package generated successfully!';
- }catch(error){
-  $('status').textContent='Error: '+error.message;
- }
-};
+  if(language === "Hindi"){
+    if(style === "documentary"){
+      titles = [
+        `${name}: प्रकृति की अद्भुत दुनिया`,
+        `${name} का जीवन और उसकी अनोखी विशेषताएं`,
+        `प्रकृति में ${name} की खास भूमिका`,
+        `${name} की दुनिया का एक अनोखा सफर`,
+        `इस जीव का जीवन कैसे चलता है?`,
+        `${name} के बारे में रोचक जानकारी`,
+        `प्रकृति का एक अद्भुत जीव: ${name}`,
+        `${name} की अनोखी जीवनशैली`,
+        `इस जीव की खासियत जानिए`,
+        `${name}: एक शानदार Wildlife Discovery`
+      ];
+    }else if(style === "educational"){
+      titles = [
+        `${name} क्या है? जानिए इसके अनोखे तथ्य`,
+        `${name} के बारे में 5 रोचक बातें`,
+        `${name} कैसे जीवित रहता है?`,
+        `${name} की सबसे खास विशेषता क्या है?`,
+        `${name} का जीवन कैसे काम करता है?`,
+        `${name} के बारे में जानिए ये तथ्य`,
+        `इस जीव की अनोखी क्षमता को समझिए`,
+        `${name} की दिलचस्प दुनिया`,
+        `${name} के बारे में पूरी जानकारी`,
+        `प्रकृति के इस जीव को पहचानिए`
+      ];
+    }else if(style === "mystery"){
+      titles = [
+        `${name} के पीछे छिपा अनोखा रहस्य!`,
+        `आखिर ${name} इतना खास क्यों है?`,
+        `इस जीव की अनोखी दुनिया का रहस्य!`,
+        `${name} की यह बात हैरान कर देगी!`,
+        `प्रकृति का यह रहस्य जानकर चौंक जाओगे!`,
+        `${name} की सबसे रहस्यमयी खासियत!`,
+        `इस जीव के बारे में शायद आप नहीं जानते!`,
+        `आखिर यह जीव ऐसा क्यों करता है?`,
+        `${name} की अनदेखी दुनिया!`,
+        `इस जीव का अनोखा सच!`
+      ];
+    }else{
+      titles = [
+        `${name} की यह खासियत हैरान कर देगी! 😱`,
+        `इस जीव के बारे में यह बात जानते हो?`,
+        `${name} इतना अनोखा क्यों है?`,
+        `प्रकृति का यह जीव कुछ अलग है!`,
+        `${name} की अद्भुत दुनिया देखिए!`,
+        `इस छोटे जीव की बड़ी खासियत!`,
+        `${name} का यह रहस्य जानकर चौंक जाओगे!`,
+        `क्या आपने ऐसा जीव पहले कभी देखा है?`,
+        `इस जीव की सबसे अनोखी बात!`,
+        `प्रकृति का अद्भुत करिश्मा: ${name}`
+      ];
+    }
+  }else{
+    if(style === "documentary"){
+      titles = [
+        `Inside the Incredible World of the ${name}`,
+        `The Life and Behavior of the ${name}`,
+        `Discover the Natural World of the ${name}`,
+        `The Remarkable Life of the ${name}`,
+        `A Closer Look at the ${name}`,
+        `The Fascinating Biology of the ${name}`,
+        `Understanding the ${name}`,
+        `The Natural Story of the ${name}`,
+        `Explore the World of the ${name}`,
+        `The Amazing Wildlife of the ${name}`
+      ];
+    }else if(style === "educational"){
+      titles = [
+        `What Is a ${name}? Amazing Facts Explained`,
+        `5 Fascinating Facts About the ${name}`,
+        `How Does the ${name} Survive?`,
+        `What Makes the ${name} So Special?`,
+        `How the ${name} Lives and Behaves`,
+        `Amazing ${name} Facts You Should Know`,
+        `The Science Behind the ${name}`,
+        `Discover How the ${name} Works`,
+        `Everything to Know About the ${name}`,
+        `Understanding This Incredible Creature`
+      ];
+    }else if(style === "mystery"){
+      titles = [
+        `The Hidden Secret of the ${name}!`,
+        `What Makes the ${name} So Mysterious?`,
+        `The Incredible Mystery Behind the ${name}`,
+        `This Creature Has a Fascinating Secret!`,
+        `The Hidden World of the ${name}!`,
+        `What You Never Knew About the ${name}`,
+        `The Strange Truth About the ${name}`,
+        `Nature's Hidden Mystery: The ${name}`,
+        `The Secret Life of the ${name}`,
+        `Discover the Mystery of the ${name}`
+      ];
+    }else{
+      titles = [
+        `This ${name} Has an Incredible Secret! 😱`,
+        `You Won't Believe What This ${name} Can Do!`,
+        `The Hidden World of the ${name}!`,
+        `This ${name} Is More Amazing Than You Think!`,
+        `What Makes the ${name} So Extraordinary?`,
+        `The Amazing Truth About the ${name}!`,
+        `Nature's Incredible ${name}: Explained!`,
+        `Meet the Fascinating ${name}!`,
+        `This Is What Makes the ${name} So Special!`,
+        `One of Nature's Most Fascinating Creatures!`
+      ];
+    }
+  }
 
-$('results').addEventListener('click',async event=>{
- const id=event.target.dataset.copy;
- if(id===undefined)return;
+  // Use supplied facts to create more topic-specific title ideas.
+  if(language === "English"){
+    titles[4] = `${name}: ${shortFact}`;
+    titles[5] = `How the ${name} ${feature.length > 65 ? "Survives in Nature" : "Does This"}!`;
+  }else{
+    titles[4] = `${name}: ${shortFact}`;
+  }
 
- try{
-  await navigator.clipboard.writeText(
-   $('result'+id).innerText
-  );
-  event.target.textContent='Copied!';
- }catch(error){
-  alert('Copy failed. Please select and copy the text.');
- }
+  const suffix = platform === "shorts" ? " #Shorts" : "";
+
+  return [...new Set(titles)]
+    .slice(0,10)
+    .map(title => title + suffix);
+}
+
+function scoreTitle(title,facts,topic){
+  let score = 50;
+  const lower = title.toLowerCase();
+
+  if(lower.includes(topic.toLowerCase())) score += 12;
+  if(/secret|incredible|amazing|hidden|mystery|special|how|why|अनोखा|रहस्य|हैरान/.test(lower)) score += 10;
+  if(title.length >= 35 && title.length <= 75) score += 10;
+  if(facts.length > 40) score += 5;
+  if(title.length > 90) score -= 10;
+  if((title.match(/!/g) || []).length > 2) score -= 5;
+
+  return Math.max(40,Math.min(95,score));
+}
+
+function makeHashtags(topic,keywords,platform){
+  const topicTag = hashtagName(topic);
+
+  const tags = [
+    topicTag,
+    ...keywords.slice(0,4).map(hashtagName),
+    "Wildlife",
+    "AnimalFacts",
+    "Nature",
+    "NatureDocumentary"
+  ].filter(Boolean);
+
+  if(platform === "shorts") tags.push("Shorts");
+  if(platform === "instagram") tags.push("WildlifeReels","NatureReels");
+
+  return [...new Set(tags)]
+    .slice(0,10)
+    .map(tag => "#" + tag)
+    .join(" ");
+}
+
+function makeSearchTags(topic,keywords){
+  const name = clean(topic).toLowerCase();
+
+  const tags = [
+    name,
+    name + " facts",
+    name + " documentary",
+    name + " behavior",
+    name + " habitat",
+    name + " animal facts",
+    name + " explained",
+    ...keywords.map(word => name + " " + word),
+    ...keywords,
+    "wildlife facts",
+    "animal behavior",
+    "nature documentary",
+    "amazing animal facts",
+    "wildlife education"
+  ];
+
+  return [...new Set(tags)]
+    .filter(Boolean)
+    .slice(0,20)
+    .join(", ");
+}
+
+function makeDescription(topic,facts,hashtags,language,platform){
+  const name = titleCase(topic);
+  const factText = clean(facts);
+
+  if(language === "Hindi"){
+    return `जानिए ${name} की अद्भुत दुनिया और इसकी अनोखी विशेषताओं के बारे में! 🌿
+
+${factText}
+
+इस वीडियो में हम इस जीव के व्यवहार, प्राकृतिक क्षमताओं और इसकी दिलचस्प दुनिया को समझेंगे।
+
+अगर आपको Wildlife और Nature से जुड़ी ऐसी रोचक जानकारियां पसंद हैं, तो वीडियो को Like करें और चैनल को Subscribe करें।
+
+${hashtags}`;
+  }
+
+  const opening = platform === "long"
+    ? `Explore the fascinating world of ${name} in this wildlife documentary.`
+    : `Discover the incredible world of ${name}! 🌍`;
+
+  return `${opening}
+
+${factText}
+
+Learn about the remarkable behavior, natural abilities and fascinating characteristics of this creature.
+
+If you enjoy wildlife discoveries, animal facts and nature documentaries, like this video and subscribe for more fascinating stories from the natural world.
+
+${hashtags}`;
+}
+
+function makeInstagram(topic,facts,hashtags,language){
+  const name = titleCase(topic);
+
+  if(language === "Hindi"){
+    return `क्या आप ${name} के बारे में ये रोचक बातें जानते थे? 😲🌿
+
+${facts}
+
+प्रकृति की ऐसी ही अद्भुत कहानियों के लिए Follow करें।
+
+इस वीडियो को उस दोस्त के साथ शेयर करें जिसे Wildlife पसंद है!
+
+${hashtags}`;
+  }
+
+  return `Have you ever discovered something this fascinating about ${name}? 😲🌿
+
+${facts}
+
+Follow for more incredible wildlife discoveries and animal facts.
+
+Share this with someone who loves nature!
+
+${hashtags}`;
+}
+
+function makeHook(topic,facts,language){
+  const fact = getBestFact(facts,language);
+
+  if(language === "Hindi"){
+    return `क्या आप जानते हैं ${titleCase(topic)} की सबसे अनोखी बात क्या है?
+
+${fact}`;
+  }
+
+  return `What makes the ${titleCase(topic)} so extraordinary?
+
+${fact}`;
+}
+
+function makeCTA(topic,language,platform){
+  if(language === "Hindi"){
+    return platform === "instagram"
+      ? `ऐसे ही Wildlife Facts के लिए Follow करें और वीडियो शेयर करें!`
+      : `ऐसे ही अनोखे Wildlife Facts के लिए चैनल को Subscribe करें और वीडियो शेयर करें!`;
+  }
+
+  return platform === "instagram"
+    ? "Follow for more fascinating wildlife discoveries and share this Reel with a nature lover!"
+    : "Subscribe for more incredible wildlife discoveries and share this video with someone who loves nature!";
+}
+
+function makePinned(topic,language){
+  return language === "Hindi"
+    ? `${titleCase(topic)} की कौन-सी बात आपको सबसे ज्यादा हैरान करने वाली लगी? कमेंट में बताइए! 👇`
+    : `What surprised you most about the ${titleCase(topic)}? Tell us in the comments! 👇`;
+}
+
+function makeKeywords(topic,keywords,language){
+  if(language === "Hindi"){
+    return `${titleCase(topic)}, Wildlife Facts, Animal Facts, Nature, Wildlife Documentary, प्रकृति, जीव-जंतु, रोचक तथ्य`;
+  }
+
+  return [
+    titleCase(topic),
+    ...keywords,
+    "Wildlife Facts",
+    "Animal Facts",
+    "Nature Documentary"
+  ].join(", ");
+}
+
+function addSection(title,value,index){
+  return `
+    <div class="section">
+      <h2>${escapeHTML(title)}</h2>
+      <div class="result" id="result${index}">${escapeHTML(value)}</div>
+      <button class="copy" data-copy="${index}">
+        Copy ${escapeHTML(title)}
+      </button>
+    </div>`;
+}
+
+async function copyText(value){
+  if(navigator.clipboard && window.isSecureContext){
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+
+  const area = document.createElement("textarea");
+  area.value = value;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+
+  const success = document.execCommand("copy");
+  area.remove();
+
+  if(!success){
+    throw new Error("Copy is not supported by this browser.");
+  }
+}
+
+function generateSEO(){
+  const topic = clean($("topic").value);
+  const facts = clean($("facts").value);
+  const platform = $("platform").value;
+  const language = $("language").value;
+  const style = $("style").value;
+
+  if(!topic){
+    alert("Please enter your video topic.");
+    $("topic").focus();
+    return;
+  }
+
+  if(!facts){
+    alert("Please enter accurate animal facts or video information.");
+    $("facts").focus();
+    return;
+  }
+
+  const button = $("generateBtn");
+  button.disabled = true;
+  $("status").textContent = "Creating your SEO content...";
+
+  try{
+    const keywords = getKeywords(topic,facts);
+    const hashtags = makeHashtags(topic,keywords,platform);
+    const titles = makeTitles(topic,facts,language,style,platform);
+    const bestTitle = titles
+      .slice()
+      .sort((a,b) =>
+        scoreTitle(b,facts,topic) - scoreTitle(a,facts,topic)
+      )[0];
+
+    const score = scoreTitle(bestTitle,facts,topic);
+
+    const sections = [];
+    const isYouTube = platform !== "instagram";
+    const isInstagram = platform === "instagram" || platform === "both";
+
+    if(isYouTube){
+      sections.push([
+        "10 YouTube Title Ideas",
+        titles.map((title,index) => `${index+1}. ${title}`).join("\n")
+      ]);
+
+      sections.push([
+        "Best Title Recommendation",
+        bestTitle +
+        "\n\nEstimated rule-based score: " + score + "/100" +
+        "\nThis is a template score, not a measured CTR prediction."
+      ]);
+
+      sections.push([
+        "YouTube SEO Description",
+        makeDescription(topic,facts,hashtags,language,platform)
+      ]);
+
+      sections.push([
+        "YouTube Hashtags",
+        hashtags
+      ]);
+
+      sections.push([
+        "YouTube Search Tags",
+        makeSearchTags(topic,keywords)
+      ]);
+
+      sections.push([
+        "Suggested YouTube Keywords",
+        makeKeywords(topic,keywords,language)
+      ]);
+    }
+
+    if(isInstagram){
+      const instaTags = makeHashtags(topic,keywords,"instagram");
+
+      sections.push([
+        "Instagram SEO Caption",
+        makeInstagram(topic,facts,instaTags,language)
+      ]);
+
+      sections.push([
+        "Instagram Hashtags",
+        instaTags
+      ]);
+    }
+
+    sections.push([
+      "Video Hook",
+      makeHook(topic,facts,language)
+    ]);
+
+    sections.push([
+      "Call To Action",
+      makeCTA(topic,language,platform)
+    ]);
+
+    sections.push([
+      "Pinned Comment",
+      makePinned(topic,language)
+    ]);
+
+    latestResults = sections
+      .map(([title,value]) => title + "\n" + value)
+      .join("\n\n--------------------\n\n");
+
+    $("results").innerHTML = sections
+      .map(([title,value],index) => addSection(title,value,index))
+      .join("");
+
+    document.querySelectorAll("[data-copy]").forEach(button => {
+      button.addEventListener("click",async()=>{
+        const index = button.dataset.copy;
+        const value = $("result"+index).textContent;
+
+        try{
+          await copyText(value);
+          button.textContent = "Copied!";
+        }catch(error){
+          alert("Copy failed. Please select and copy the text manually.");
+        }
+      });
+    });
+
+    $("status").textContent =
+      "SEO generated successfully! Review all facts before publishing.";
+
+    $("results").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+
+    
+}catch(error){
+  console.error(error);
+  $("status").textContent =
+    "Something went wrong. Please check your inputs and try again.";
+}finally{
+  button.disabled = false;
+}
+}
+
+$("generateBtn").addEventListener("click", generateSEO);
+
+$("copyAll").addEventListener("click", async()=>{
+  if(!latestResults){
+    alert("Generate SEO first.");
+    return;
+  }
+
+  try{
+    await copyText(latestResults);
+    $("copyAll").textContent = "Copied All!";
+
+    setTimeout(()=>{
+      $("copyAll").textContent = "Copy All Results";
+    }, 2000);
+
+  }catch(error){
+    alert("Copy failed. Please try again.");
+  }
 });
 
-$('copyAll').onclick=async()=>{
- if(!latestResult){
-  alert('Generate SEO first.');
-  return;
- }
+$("resetBtn").addEventListener("click", ()=>{
+  $("topic").value = "";
+  $("facts").value = "";
+  $("platform").value = "shorts";
+  $("language").value = "English";
+  $("style").value = "curiosity";
+  $("results").innerHTML = "";
+  $("status").textContent =
+    "Enter your topic and facts to generate SEO.";
 
- try{
-  await navigator.clipboard.writeText(latestResult);
-  $('copyAll').textContent='All Results Copied!';
- }catch(error){
-  alert('Copy failed. Please copy manually.');
- }
-};
+  latestResults = "";
+  $("topic").focus();
+});
+
 </script>
+
 </body>
 </html>
