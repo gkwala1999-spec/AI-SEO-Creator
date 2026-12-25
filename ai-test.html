@@ -3,56 +3,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI SEO Creator - AI Test</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI SEO Creator - Pro Test</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;padding:20px;
-  background:#101827;color:white;
-  font-family:Arial,sans-serif
-}
-.container{
-  max-width:650px;margin:auto;
-  background:#1d293b;padding:22px;
-  border-radius:16px
-}
-h1{color:#55d6be}
-input,textarea,button{
-  width:100%;padding:14px;margin:10px 0;
-  border:0;border-radius:9px;font-size:16px
-}
-input,textarea{background:#334155;color:white}
-button{
-  background:#10b99a;color:#071b18;
-  font-weight:bold;cursor:pointer
-}
+body{margin:0;padding:18px;background:#101827;color:#fff;font-family:Arial,sans-serif}
+.container{max-width:750px;margin:auto;background:#1d293b;padding:22px;border-radius:16px}
+h1{color:#55d6be;text-align:center}
+h2{color:#55d6be;font-size:19px}
+label{display:block;margin-top:14px}
+input,textarea,select,button{width:100%;padding:13px;margin-top:8px;border:0;border-radius:9px;font-size:15px}
+input,textarea,select{background:#334155;color:white}
+button{background:#10b99a;color:#071b18;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
+.section{background:#0d1726;padding:14px;border-radius:10px;margin-top:14px}
+.result{white-space:pre-wrap;line-height:1.6;color:#e2e8f0;overflow-wrap:anywhere}
+.copy{background:#334155;color:white;margin-top:8px}
 #status{color:#ffd166;line-height:1.5}
-#output{
-  white-space:pre-wrap;background:#0b1220;
-  padding:15px;border-radius:10px;
-  min-height:100px;line-height:1.6
-}
+.small{color:#aab8ca;font-size:13px}
 </style>
 </head>
 <body>
 <div class="container">
-<h1>AI SEO Creator</h1>
-<p>Free Browser AI Model Test</p>
+<h1>AI SEO Creator PRO</h1>
+<p class="small">YouTube & Instagram Wildlife SEO Generator</p>
 
-<input id="topic" placeholder="Enter topic e.g. Mantis Shrimp">
+<label>Video Topic</label>
+<input id="topic" placeholder="Example: Mantis Shrimp">
 
-<textarea id="facts" rows="3"
-placeholder="Add animal facts (optional)"></textarea>
+<label>Animal Facts (Important)</label>
+<textarea id="facts" rows="4" placeholder="Enter real facts about your animal or video..."></textarea>
 
-<button id="loadBtn">1. Load AI Model</button>
-<p id="status">AI model is not loaded yet.</p>
+<label>Platform</label>
+<select id="platform">
+<option>YouTube Shorts</option>
+<option>YouTube Long Video</option>
+<option>Instagram Reels</option>
+</select>
 
-<button id="generateBtn" disabled>2. Generate SEO</button>
+<label>Language</label>
+<select id="language">
+<option value="English">English</option>
+<option value="Hindi">Hindi</option>
+</select>
 
-<h3>AI Generated Result</h3>
-<div id="output">Your result will appear here...</div>
+<button id="loadBtn">Load AI Model</button>
+<p id="status">AI model not loaded. You can generate template SEO without it.</p>
+
+<button id="generateBtn">Generate Complete SEO</button>
+
+<div id="results"></div>
+<button class="copy" id="copyAll">Copy All Results</button>
 </div>
 
 <script type="module">
@@ -61,74 +62,221 @@ import { pipeline, env } from
 
 env.allowLocalModels = false;
 
-let generator = null;
+let ai = null;
+let latest = '';
 
-const status = document.getElementById('status');
-const loadBtn = document.getElementById('loadBtn');
-const generateBtn = document.getElementById('generateBtn');
-const output = document.getElementById('output');
+const $ = id => document.getElementById(id);
+const status = $('status');
 
-loadBtn.onclick = async () => {
-  try {
-    loadBtn.disabled = true;
-    status.textContent = 'Loading AI model... First download may take time.';
+function cleanTopic(t){
+  return t.trim().replace(/\s+/g,' ');
+}
 
-    generator = await pipeline(
+function makeHashtag(t){
+  return t.replace(/[^a-zA-Z0-9]/g,'');
+}
+
+function escapeHTML(s){
+  return String(s).replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+function buildSEO(topic,facts,platform,language){
+  const tag = makeHashtag(topic);
+  const isHindi = language === 'Hindi';
+
+  const titles = isHindi ? [
+    `${topic}: प्रकृति का एक हैरान कर देने वाला रहस्य! 😱`,
+    `इस ${topic} के बारे में जानकर हैरान रह जाओगे!`,
+    `प्रकृति का यह जीव इतना खास क्यों है?`,
+    `${topic} की अनोखी दुनिया देखिए!`,
+    `इस छोटे जीव की अद्भुत ताकत!`,
+    `क्या आपने कभी ऐसा जीव देखा है?`,
+    `${topic} के पीछे छिपा अनोखा सच!`,
+    `समुद्र की दुनिया का अद्भुत शिकारी!`,
+    `इस जीव की सबसे अनोखी खासियत!`,
+    `प्रकृति के इस रहस्य को जानिए!`
+  ] : [
+    `This ${topic} Is More Amazing Than You Think! 😱`,
+    `The Incredible Secret of the ${topic}!`,
+    `Nature's Most Fascinating ${topic}!`,
+    `You Won't Believe What This ${topic} Can Do!`,
+    `Meet the Amazing ${topic}!`,
+    `The Hidden World of the ${topic}!`,
+    `This Is What Makes the ${topic} So Special!`,
+    `One of Nature's Most Incredible Creatures!`,
+    `The Amazing World of the ${topic}!`,
+    `A Wildlife Mystery You Need to See!`
+  ];
+
+  const hashtags = [
+    `#${tag}`,
+    '#Wildlife',
+    '#AnimalFacts',
+    '#Nature',
+    '#NatureDocumentary',
+    '#OceanLife'
+  ].join(' ');
+
+  const tags = [
+    topic,
+    topic + ' facts',
+    topic + ' documentary',
+    topic + ' animal',
+    'wildlife facts',
+    'amazing animal facts',
+    'nature documentary',
+    'ocean animals',
+    'wildlife shorts',
+    'animal world',
+    'nature facts',
+    'educational video'
+  ].join(', ');
+
+  const factText = facts || (
+    isHindi
+      ? 'इस जीव की अनोखी विशेषताओं को वीडियो में देखें।'
+      : 'Discover the fascinating features of this creature in this video.'
+  );
+
+  const description = isHindi
+    ? `${topic} की अद्भुत दुनिया में आपका स्वागत है! 🌿\n\n${factText}\n\nप्रकृति के ऐसे ही अनोखे जीवों और उनके रहस्यों को जानने के लिए वीडियो पूरा देखें।\n\nऐसे और Wildlife Facts के लिए चैनल को Subscribe करें!\n\n${hashtags}`
+    : `Discover the incredible world of ${topic}! 🌍\n\n${factText}\n\nExplore fascinating wildlife, amazing animal behavior, and the wonders of nature in this video.\n\nWatch until the end and subscribe for more wildlife discoveries and nature facts!\n\n${hashtags}`;
+
+  const caption = isHindi
+    ? `क्या आपने ${topic} के बारे में यह बात पहले सुनी थी? 😲🌿\n\n${factText}\n\nऐसे ही अद्भुत Wildlife Facts के लिए Follow करें और इस वीडियो को उस दोस्त के साथ शेयर करें जिसे प्रकृति पसंद है!\n\n${hashtags}`
+    : `Have you ever discovered something this fascinating about ${topic}? 😲🌿\n\n${factText}\n\nFollow for more incredible wildlife discoveries. Share this with someone who loves nature!\n\n${hashtags}`;
+
+  const hook = isHindi
+    ? `क्या आप जानते हैं ${topic} की सबसे अनोखी बात क्या है?`
+    : `What makes the ${topic} so extraordinary?`;
+
+  const cta = isHindi
+    ? 'ऐसे ही अनोखे जीवों के बारे में जानने के लिए Follow और Subscribe करें!'
+    : 'Follow and subscribe for more incredible wildlife discoveries!';
+
+  const pinned = isHindi
+    ? `आपको ${topic} की कौन-सी बात सबसे ज्यादा हैरान करने वाली लगी? कमेंट करें! 👇`
+    : `What surprised you most about the ${topic}? Tell us in the comments! 👇`;
+
+  return {titles,hashtags,tags,description,caption,hook,cta,pinned};
+}
+
+async function improveDescription(topic,facts,fallback){
+  if(!ai) return fallback;
+  try{
+    const prompt =
+      `Write a natural YouTube wildlife video description in English. ` +
+      `Topic: ${topic}. Facts: ${facts}. ` +
+      `Use only supplied facts. Do not invent details. ` +
+      `Write 2 short paragraphs and a call to action.`;
+
+    const result = await ai(prompt,{
+      max_new_tokens:120,
+      num_beams:2
+    });
+
+    const text = result?.[0]?.generated_text?.trim();
+    if(text && text.length > 45) return text;
+  }catch(e){
+    console.log(e);
+  }
+  return fallback;
+}
+
+function addSection(title,value,index){
+  const safe = escapeHTML(value);
+  return `
+    <div class="section">
+      <h2>${escapeHTML(title)}</h2>
+      <div class="result" id="result${index}">${safe}</div>
+      <button class="copy" data-copy="${index}">Copy ${escapeHTML(title)}</button>
+    </div>`;
+}
+
+$('loadBtn').onclick = async()=>{
+  try{
+    $('loadBtn').disabled=true;
+    status.textContent='Loading AI model. First download may take time...';
+
+    ai=await pipeline(
       'text2text-generation',
-      'Xenova/flan-t5-small',
-      {
-        progress_callback: (progress) => {
-          if (progress.status) {
-            status.textContent =
-              'Loading: ' + progress.status;
-          }
-          if (progress.progress !== undefined) {
-            status.textContent =
-              'Downloading model: ' +
-              Math.round(progress.progress) + '%';
-          }
-        }
-      }
+      'Xenova/flan-t5-small'
     );
 
-    status.textContent = 'AI Model Loaded Successfully!';
-    generateBtn.disabled = false;
-  } catch (error) {
-    status.textContent = 'Error: ' + error.message;
-    loadBtn.disabled = false;
+    status.textContent='AI model loaded successfully!';
+  }catch(e){
+    status.textContent='AI model could not load. Template SEO will still work.';
+    $('loadBtn').disabled=false;
   }
 };
 
-generateBtn.onclick = async () => {
-  const topic = document.getElementById('topic').value.trim();
-  const facts = document.getElementById('facts').value.trim();
+$('generateBtn').onclick=async()=>{
+  const topic=cleanTopic($('topic').value);
+  const facts=$('facts').value.trim();
+  const platform=$('platform').value;
+  const language=$('language').value;
 
-  if (!topic) {
-    alert('Please enter a topic first.');
+  if(!topic){
+    alert('Please enter a video topic.');
     return;
   }
 
-  try {
-    generateBtn.disabled = true;
-    status.textContent = 'AI is generating...';
+  $('generateBtn').disabled=true;
+  status.textContent='Generating complete SEO...';
 
-    const prompt =
-      'Create a short SEO description in English for a wildlife video about ' +
-      topic + '. Facts: ' + facts +
-      '. Make it interesting and accurate. Do not invent facts.';
+  try{
+    const data=buildSEO(topic,facts,platform,language);
 
-    const result = await generator(prompt, {
-      max_new_tokens: 120,
-      num_beams: 2
+    let description=data.description;
+    if(ai && language==='English'){
+      status.textContent='AI is preparing the description...';
+      description=await improveDescription(topic,facts,description);
+    }
+
+    const sections=[
+      ['10 YouTube Title Ideas',data.titles.map((x,i)=>(i+1)+'. '+x).join('\n')],
+      ['Best Title Suggestion',data.titles[0]],
+      ['SEO Description',description],
+      ['Hashtags',data.hashtags],
+      ['YouTube Search Tags',data.tags],
+      ['Instagram Caption',data.caption],
+      ['Video Hook',data.hook],
+      ['Call To Action',data.cta],
+      ['Pinned Comment',data.pinned]
+    ];
+
+    latest=sections.map(([a,b])=>a+'\n'+b).join('\n\n');
+
+    $('results').innerHTML=sections.map(
+      ([a,b],i)=>addSection(a,b,i)
+    ).join('');
+
+    document.querySelectorAll('[data-copy]').forEach(btn=>{
+      btn.onclick=()=>{
+        const value=$('result'+btn.dataset.copy).textContent;
+        navigator.clipboard.writeText(value);
+        btn.textContent='Copied!';
+      };
     });
 
-    output.textContent = result[0].generated_text;
-    status.textContent = 'Generation complete!';
-  } catch (error) {
-    status.textContent = 'Generation error: ' + error.message;
-  } finally {
-    generateBtn.disabled = false;
+    status.textContent='SEO generated successfully!';
+  }catch(e){
+    status.textContent='Something went wrong: '+e.message;
+  }finally{
+    $('generateBtn').disabled=false;
   }
+};
+
+$('copyAll').onclick=()=>{
+  if(!latest){
+    alert('Generate SEO first.');
+    return;
+  }
+  navigator.clipboard.writeText(latest);
+  $('copyAll').textContent='Copied All!';
 };
 </script>
 </body>
