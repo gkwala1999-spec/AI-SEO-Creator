@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI SEO Creator - AI Test</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;padding:20px;
+  background:#101827;color:white;
+  font-family:Arial,sans-serif
+}
+.container{
+  max-width:650px;margin:auto;
+  background:#1d293b;padding:22px;
+  border-radius:16px
+}
+h1{color:#55d6be}
+input,textarea,button{
+  width:100%;padding:14px;margin:10px 0;
+  border:0;border-radius:9px;font-size:16px
+}
+input,textarea{background:#334155;color:white}
+button{
+  background:#10b99a;color:#071b18;
+  font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+#status{color:#ffd166;line-height:1.5}
+#output{
+  white-space:pre-wrap;background:#0b1220;
+  padding:15px;border-radius:10px;
+  min-height:100px;line-height:1.6
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>AI SEO Creator</h1>
+<p>Free Browser AI Model Test</p>
+
+<input id="topic" placeholder="Enter topic e.g. Mantis Shrimp">
+
+<textarea id="facts" rows="3"
+placeholder="Add animal facts (optional)"></textarea>
+
+<button id="loadBtn">1. Load AI Model</button>
+<p id="status">AI model is not loaded yet.</p>
+
+<button id="generateBtn" disabled>2. Generate SEO</button>
+
+<h3>AI Generated Result</h3>
+<div id="output">Your result will appear here...</div>
+</div>
+
+<script type="module">
+import { pipeline, env } from
+'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+
+env.allowLocalModels = false;
+
+let generator = null;
+
+const status = document.getElementById('status');
+const loadBtn = document.getElementById('loadBtn');
+const generateBtn = document.getElementById('generateBtn');
+const output = document.getElementById('output');
+
+loadBtn.onclick = async () => {
+  try {
+    loadBtn.disabled = true;
+    status.textContent = 'Loading AI model... First download may take time.';
+
+    generator = await pipeline(
+      'text2text-generation',
+      'Xenova/flan-t5-small',
+      {
+        progress_callback: (progress) => {
+          if (progress.status) {
+            status.textContent =
+              'Loading: ' + progress.status;
+          }
+          if (progress.progress !== undefined) {
+            status.textContent =
+              'Downloading model: ' +
+              Math.round(progress.progress) + '%';
+          }
+        }
+      }
+    );
+
+    status.textContent = 'AI Model Loaded Successfully!';
+    generateBtn.disabled = false;
+  } catch (error) {
+    status.textContent = 'Error: ' + error.message;
+    loadBtn.disabled = false;
+  }
+};
+
+generateBtn.onclick = async () => {
+  const topic = document.getElementById('topic').value.trim();
+  const facts = document.getElementById('facts').value.trim();
+
+  if (!topic) {
+    alert('Please enter a topic first.');
+    return;
+  }
+
+  try {
+    generateBtn.disabled = true;
+    status.textContent = 'AI is generating...';
+
+    const prompt =
+      'Create a short SEO description in English for a wildlife video about ' +
+      topic + '. Facts: ' + facts +
+      '. Make it interesting and accurate. Do not invent facts.';
+
+    const result = await generator(prompt, {
+      max_new_tokens: 120,
+      num_beams: 2
+    });
+
+    output.textContent = result[0].generated_text;
+    status.textContent = 'Generation complete!';
+  } catch (error) {
+    status.textContent = 'Generation error: ' + error.message;
+  } finally {
+    generateBtn.disabled = false;
+  }
+};
+</script>
+</body>
+</html>
