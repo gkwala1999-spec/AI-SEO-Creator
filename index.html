@@ -1,78 +1,108 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI SEO Creator | YouTube & Instagram SEO</title>
+<meta name="theme-color" content="#101827">
+<title>AI SEO Creator | Professional SEO Studio</title>
 
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#101827;color:white;
-font-family:Arial,sans-serif;padding:20px
+ margin:0;padding:18px;
+ background:#101827;color:#fff;
+ font-family:Arial,sans-serif;
 }
-.container{max-width:650px;margin:auto}
-h1{color:#65e6bd;text-align:center}
-p{text-align:center;color:#b8c4d5}
+.container{max-width:760px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{color:#65e6bd;margin-bottom:8px}
+header p{color:#b8c4d5}
 .card{
-background:#1d293b;padding:20px;
-border-radius:15px;margin-top:20px
+ background:#1d293b;padding:20px;
+ border-radius:15px;margin:16px 0;
 }
-label{display:block;margin:15px 0 8px}
-input,select{
-width:100%;padding:13px;border:0;
-border-radius:8px;background:#334155;
-color:white;font-size:16px
+label{display:block;margin:15px 0 8px;font-weight:bold}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #475569;
+ border-radius:9px;background:#334155;
+ color:white;font-size:16px;
 }
+textarea{min-height:85px;resize:vertical}
 button{
-width:100%;padding:14px;margin-top:18px;
-border:0;border-radius:8px;
-background:#12b886;color:#071b16;
-font-size:16px;font-weight:bold
+ width:100%;padding:14px;margin-top:15px;
+ border:0;border-radius:9px;
+ background:#12b886;color:#071b16;
+ font-size:16px;font-weight:bold;cursor:pointer;
 }
+button:active{opacity:.8}
+.copy{background:#475569;color:white;margin-top:9px}
+.section-title{color:#65e6bd}
 .result{
-white-space:pre-wrap;background:#334155;
-padding:13px;border-radius:8px;
-margin-top:10px;overflow-wrap:anywhere
+ white-space:pre-wrap;background:#334155;
+ padding:14px;border-radius:9px;
+ margin-top:9px;overflow-wrap:anywhere;
+ line-height:1.6;
 }
-.copy{background:#475569;color:white}
-h3{color:#65e6bd}
+.result-box{margin:20px 0}
+.small{font-size:12px;color:#aab8ca}
+.hidden{display:none}
+footer{text-align:center;color:#9caec3;font-size:12px;padding:20px}
 </style>
 </head>
 
 <body>
 <div class="container">
 
+<header>
 <h1>🚀 AI SEO Creator</h1>
-<p>YouTube & Instagram SEO Assistant</p>
+<p>Professional YouTube & Instagram SEO Studio</p>
+</header>
 
 <div class="card">
 
-<label>Enter Your Video Topic</label>
-<input id="topic" placeholder="Example: Mantis Shrimp Punch">
+<label>🎬 Video Topic</label>
+<input id="topic" placeholder="Example: Water Scorpion">
 
-<label>Select Platform</label>
-<select id="platform">
-<option>YouTube Shorts</option>
-<option>YouTube Long Video</option>
-<option>Instagram Reels</option>
+<label>🌿 Content Category</label>
+<select id="category">
+<option value="wildlife">Wildlife & Nature</option>
+<option value="animals">Animal Facts</option>
+<option value="ocean">Ocean & Marine Life</option>
+<option value="science">Science & Education</option>
+<option value="history">History & Mythology</option>
+<option value="general">General Content</option>
 </select>
 
-<label>Content Language</label>
+<label>🌐 Content Language</label>
 <select id="language">
-<option>English</option>
-<option>Hindi</option>
+<option value="English">English</option>
+<option value="Hindi">Hindi</option>
 </select>
 
-<button onclick="generate()">Generate SEO Package 🚀</button>
+<label>📺 Video Format</label>
+<select id="format">
+<option value="Shorts">YouTube Shorts</option>
+<option value="Long">YouTube Long Video</option>
+</select>
+
+<label>📝 Important Video Facts (Optional)</label>
+<textarea id="facts" placeholder="Write the actual facts shown in your video. This helps make the description more relevant."></textarea>
+
+<button onclick="generate()">✨ Generate Complete SEO Package</button>
+<p class="small">Creates separate YouTube and Instagram suggestions.</p>
 
 </div>
 
-<div class="card" id="output" style="display:none">
-<h3>✨ Your SEO Package</h3>
+<div class="card hidden" id="output">
+<h2 class="section-title">✨ Your SEO Results</h2>
 <div id="results"></div>
-<button class="copy" onclick="copyAll()">Copy All Results</button>
+<button class="copy" onclick="copyAll()">📋 Copy Complete SEO Package</button>
 </div>
+
+<footer>
+AI SEO Creator · Professional Version 3.0
+</footer>
 
 </div>
 
@@ -82,133 +112,147 @@ let finalText="";
 function generate(){
 
 const topic=document.getElementById("topic").value.trim();
-const platform=document.getElementById("platform").value;
+const category=document.getElementById("category").value;
 const lang=document.getElementById("language").value;
+const format=document.getElementById("format").value;
+const facts=document.getElementById("facts").value.trim();
 
 if(!topic){
-alert("Please enter a video topic!");
-return;
+ alert("Please enter your video topic!");
+ return;
 }
 
 const hindi=lang==="Hindi";
-const short=platform==="YouTube Shorts";
-const insta=platform==="Instagram Reels";
+const short=format==="Shorts";
 
-const cleanTopic=topic.replace(/\s+/g,"");
-const topicTag=cleanTopic.replace(/[^\p{L}\p{N}_]/gu,"");
+const categoryData={
+ wildlife:["#Wildlife","#Nature","#NatureDocumentary"],
+ animals:["#AnimalFacts","#Wildlife","#AmazingAnimals"],
+ ocean:["#OceanLife","#MarineLife","#UnderwaterWorld"],
+ science:["#ScienceFacts","#Education","#AmazingFacts"],
+ history:["#History","#Mythology","#Knowledge"],
+ general:["#InterestingFacts","#LearnSomethingNew","#Education"]
+};
 
-let titles=[];
+const specificTags=categoryData[category] || categoryData.general;
 
-if(hindi){
+const cleanTopic=topic.replace(/[^\p{L}\p{N}]/gu,"");
+const topicHashtag="#"+(cleanTopic||"Nature");
 
-titles=[
-`${topic} की दुनिया का यह राज़ आपको हैरान कर देगा! 😱`,
-`क्या आप जानते हैं ${topic} के बारे में ये बात?`,
-`${topic} का अनोखा सच! जिसे बहुत कम लोग जानते हैं`,
-`प्रकृति का अद्भुत चमत्कार: ${topic} 😲`,
-`${topic} आखिर इतना खास क्यों है?`
+const hashtags=[topicHashtag,...specificTags,
+ "#AmazingFacts",
+ ...(short?["#Shorts"]:[])
 ];
 
-}else{
-
-titles=[
-`The Amazing Secret of ${topic}! 😱`,
-`You Won't Believe This About ${topic}!`,
-`The Hidden World of ${topic}!`,
-`This Is What Makes ${topic} So Incredible!`,
-`Amazing Facts About ${topic} You Should Know!`
+const titles=hindi?[
+ `${topic} का ऐसा रहस्य जो आपको हैरान कर देगा! 😱`,
+ `क्या आप जानते हैं ${topic} का यह अनोखा सच?`,
+ `${topic} की दुनिया में छिपा है एक बड़ा रहस्य!`,
+ `प्रकृति का अद्भुत चमत्कार: ${topic}!`,
+ `${topic} आखिर इतना खास क्यों है?`,
+ `इस अनोखी दुनिया को देखकर हैरान रह जाएंगे!`,
+ `${topic} के बारे में ये बातें शायद आप नहीं जानते!`,
+ `कुदरत का सबसे दिलचस्प कारनामा!`,
+ `${topic} की अनोखी कहानी!`,
+ `यह है ${topic} का हैरान करने वाला सच!`
+]:[
+ `The Hidden World of ${topic}! 😱`,
+ `You Won't Believe This About ${topic}!`,
+ `The Amazing Secret Behind ${topic}!`,
+ `What Makes ${topic} So Incredible?`,
+ `Amazing Facts About ${topic}!`,
+ `Discover the Fascinating World of ${topic}!`,
+ `The Incredible Truth About ${topic}!`,
+ `Nature's Amazing Mystery: ${topic}!`,
+ `Things You Didn't Know About ${topic}!`,
+ `This Is Why ${topic} Is So Special!`
 ];
 
-}
+const bestTitle=titles[0];
 
-if(short){
-titles=titles.map(t=>t+" #Shorts");
-}
+const description=hindi?
+`क्या आपने कभी ${topic} के बारे में सोचा है? 🌍
 
-const hashtags=[
-"#Wildlife",
-"#Nature",
-"#AnimalFacts",
-"#AmazingFacts",
-"#NatureDocumentary",
-"#"+(topicTag||"Nature")
-];
+इस वीडियो में जानिए ${topic} से जुड़ी रोचक बातें और इसकी अद्भुत दुनिया।
 
-if(short) hashtags.push("#Shorts");
+${facts? "इस वीडियो में शामिल जानकारी:\n"+facts+"\n\n":""}ऐसे ही शानदार वीडियो देखने के लिए Subscribe करें और जुड़े रहें!
 
-const description=hindi
-? `${topic} की अद्भुत दुनिया में आपका स्वागत है! 🌍
+${hashtags.join(" ")}`:
+`Discover the fascinating world of ${topic}! 🌍
 
-इस वीडियो में जानिए ${topic} से जुड़ी रोचक बातें और प्रकृति के अनोखे रहस्य।
+Explore interesting facts and learn more about this amazing subject.
 
-ऐसे ही शानदार Wildlife और Nature वीडियो देखने के लिए Follow और Subscribe करें!
-
-${hashtags.join(" ")}`
-: `Discover the fascinating world of ${topic}! 🌍
-
-Explore interesting facts, incredible discoveries and the amazing secrets of nature.
-
-Subscribe and follow for more wildlife, nature and educational videos!
+${facts? "In this video:\n"+facts+"\n\n":""}Subscribe for more wildlife, nature, science and educational videos!
 
 ${hashtags.join(" ")}`;
 
-const tags=[
-topic,
-topic+" facts",
-topic+" explained",
-topic+" documentary",
-"wildlife facts",
-"nature facts",
-"animal facts",
-"amazing nature",
-"educational videos",
-"nature documentary"
+const searchTags=[
+ topic,
+ topic+" facts",
+ topic+" explained",
+ topic+" documentary",
+ "amazing facts",
+ "interesting facts",
+ ...specificTags.map(x=>x.replace("#",""))
 ].join(", ");
 
-const hook=hindi
-? `क्या आपने कभी सोचा है कि ${topic} इतना अनोखा क्यों है?`
-: `Have you ever wondered what makes ${topic} so incredible?`;
+const hook=hindi?
+`रुकिए! क्या आप जानते हैं कि ${topic} के बारे में एक ऐसी बात है जो आपको हैरान कर सकती है?`:
+`Wait! Have you ever wondered what makes ${topic} so fascinating?`;
 
-const cta=hindi
-? "ऐसी ही अद्भुत जानकारियों के लिए Follow और Subscribe करें! और बताएं कि आपको सबसे रोचक क्या लगा।"
-: "Follow and subscribe for more amazing discoveries! Tell us what surprised you most.";
+const cta=hindi?
+"ऐसी ही रोचक जानकारियों के लिए Subscribe करें! और कमेंट में बताएं कि आपको सबसे दिलचस्प क्या लगा।":
+"Subscribe for more fascinating discoveries! Tell us in the comments what surprised you most.";
 
-const caption=hindi
-? `🌍 ${topic} की अद्भुत दुनिया!
+const instagramCaption=hindi?
+`🌍 ${topic} की अद्भुत दुनिया!
 
-क्या आप इसके बारे में ये रोचक बातें जानते थे? वीडियो देखें और अपनी राय कमेंट में बताएं!
+क्या आप इसके बारे में ये रोचक बातें जानते थे?
 
-${hashtags.join(" ")}`
-: `🌍 Discover the amazing world of ${topic}!
+वीडियो पूरा देखें और अपनी राय कमेंट में बताएं। ऐसी ही शानदार जानकारियों के लिए Follow करें!
 
-Did you know these fascinating facts? Watch the video and share your thoughts in the comments!
+${hashtags.join(" ")}`:
+`🌍 Discover the amazing world of ${topic}!
+
+Did you know these fascinating facts?
+
+Watch the video and share your thoughts in the comments. Follow for more amazing discoveries!
 
 ${hashtags.join(" ")}`;
 
+const pinnedComment=hindi?
+`आपको ${topic} के बारे में सबसे रोचक बात कौन-सी लगी? कमेंट में बताइए! 👇`:
+`What surprised you most about ${topic}? Tell us in the comments! 👇`;
+
+const bestTitleNote=hindi?
+`हमारा सुझाया हुआ Title:\n${bestTitle}\n\nयह एक शुरुआती सुझाव है। पोस्ट करने से पहले इसे अपने वीडियो की वास्तविक सामग्री से मिलाएँ।`:
+`Our suggested title:\n${bestTitle}\n\nThis is a starting suggestion. Check that it accurately matches your actual video.`;
+
 const data=[
-["Platform",platform],
-["5 SEO Title Ideas",titles.map((t,i)=>(i+1)+". "+t).join("\n")],
-["SEO Description",description],
-["Hashtags",hashtags.join(" ")],
-["YouTube Search Tags",tags],
-["Instagram Caption",caption],
-["Video Hook",hook],
-["Call To Action (CTA)",cta]
+["⭐ Best Title Recommendation",bestTitleNote],
+["🎯 10 YouTube Title Ideas",titles.map((t,i)=>(i+1)+". "+t).join("\n")],
+["📄 YouTube SEO Description",description],
+["🔎 YouTube Search Tags",searchTags],
+["#️⃣ YouTube Hashtags",hashtags.join(" ")],
+["📸 Instagram SEO Caption",instagramCaption],
+["🔥 Video Hook",hook],
+["📢 Call To Action (CTA)",cta],
+["📌 Pinned Comment",pinnedComment]
 ];
 
 finalText=data.map(x=>x[0]+"\n"+x[1]).join("\n\n");
 
 document.getElementById("results").innerHTML=
 data.map((x,i)=>`
-<h3>${escapeHTML(x[0])}</h3>
+<div class="result-box">
+<h3 class="section-title">${escapeHTML(x[0])}</h3>
 <div class="result">${escapeHTML(x[1])}</div>
-<button class="copy" onclick="copyItem(${i})">
-Copy ${escapeHTML(x[0])}
-</button>
+<button class="copy" onclick="copyItem(${i})">Copy This Section</button>
+</div>
 `).join("");
 
-document.getElementById("output").style.display="block";
-
+document.getElementById("output").classList.remove("hidden");
+document.getElementById("output").scrollIntoView({behavior:"smooth"});
 }
 
 function escapeHTML(s){
@@ -221,15 +265,22 @@ return String(s).replace(/[&<>"']/g,c=>({
 }[c]));
 }
 
-async function copyItem(i){
-const blocks=document.querySelectorAll(".result");
-await navigator.clipboard.writeText(blocks[i].innerText);
-alert("Copied!");
+async function copyText(text){
+try{
+ await navigator.clipboard.writeText(text);
+ alert("Copied successfully!");
+}catch(e){
+ alert("Copy not available. Please select and copy the text manually.");
+}
 }
 
-async function copyAll(){
-await navigator.clipboard.writeText(finalText);
-alert("All results copied!");
+function copyItem(i){
+const blocks=document.querySelectorAll(".result");
+if(blocks[i]) copyText(blocks[i].innerText);
+}
+
+function copyAll(){
+copyText(finalText);
 }
 </script>
 
