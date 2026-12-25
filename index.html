@@ -1,30 +1,53 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI SEO Creator | YouTube & Instagram SEO</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif;padding:20px}
+body{
+margin:0;background:#101827;color:white;
+font-family:Arial,sans-serif;padding:20px
+}
 .container{max-width:650px;margin:auto}
 h1{color:#65e6bd;text-align:center}
 p{text-align:center;color:#b8c4d5}
-.card{background:#1d293b;padding:20px;border-radius:15px;margin-top:20px}
+.card{
+background:#1d293b;padding:20px;
+border-radius:15px;margin-top:20px
+}
 label{display:block;margin:15px 0 8px}
-input,select{width:100%;padding:13px;border:0;border-radius:8px;background:#334155;color:white;font-size:16px}
-button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;background:#12b886;color:#071b16;font-size:17px;font-weight:bold}
-.result{white-space:pre-wrap;background:#334155;padding:13px;border-radius:8px;margin-top:10px;overflow-wrap:anywhere}
+input,select{
+width:100%;padding:13px;border:0;
+border-radius:8px;background:#334155;
+color:white;font-size:16px
+}
+button{
+width:100%;padding:14px;margin-top:18px;
+border:0;border-radius:8px;
+background:#12b886;color:#071b16;
+font-size:16px;font-weight:bold
+}
+.result{
+white-space:pre-wrap;background:#334155;
+padding:13px;border-radius:8px;
+margin-top:10px;overflow-wrap:anywhere
+}
 .copy{background:#475569;color:white}
+h3{color:#65e6bd}
 </style>
 </head>
+
 <body>
 <div class="container">
+
 <h1>🚀 AI SEO Creator</h1>
 <p>YouTube & Instagram SEO Assistant</p>
 
 <div class="card">
+
 <label>Enter Your Video Topic</label>
 <input id="topic" placeholder="Example: Mantis Shrimp Punch">
 
@@ -41,79 +64,174 @@ button{width:100%;padding:14px;margin-top:18px;border:0;border-radius:8px;backgr
 <option>Hindi</option>
 </select>
 
-<button onclick="generate()">Generate SEO Package</button>
+<button onclick="generate()">Generate SEO Package 🚀</button>
+
 </div>
 
 <div class="card" id="output" style="display:none">
-<h3>SEO Results</h3>
+<h3>✨ Your SEO Package</h3>
 <div id="results"></div>
 <button class="copy" onclick="copyAll()">Copy All Results</button>
 </div>
+
 </div>
 
 <script>
 let finalText="";
 
 function generate(){
+
 const topic=document.getElementById("topic").value.trim();
 const platform=document.getElementById("platform").value;
 const lang=document.getElementById("language").value;
 
-if(!topic){alert("Please enter a video topic!");return;}
+if(!topic){
+alert("Please enter a video topic!");
+return;
+}
 
-const title=topic+" | Amazing Facts You Need to Know!";
-const description=`Discover the fascinating world of ${topic}!
+const hindi=lang==="Hindi";
+const short=platform==="YouTube Shorts";
+const insta=platform==="Instagram Reels";
 
-Watch this interesting video to learn more about ${topic}.
+const cleanTopic=topic.replace(/\s+/g,"");
+const topicTag=cleanTopic.replace(/[^\p{L}\p{N}_]/gu,"");
 
-Follow for more amazing wildlife, nature and educational videos!
+let titles=[];
 
-#${topic.replace(/[^a-zA-Z0-9]/g,"")} #Shorts #Nature #Wildlife #Facts`;
+if(hindi){
 
-const hashtags=`#${topic.replace(/[^a-zA-Z0-9]/g,"")} #Shorts #Wildlife #Nature #AmazingFacts`;
+titles=[
+`${topic} की दुनिया का यह राज़ आपको हैरान कर देगा! 😱`,
+`क्या आप जानते हैं ${topic} के बारे में ये बात?`,
+`${topic} का अनोखा सच! जिसे बहुत कम लोग जानते हैं`,
+`प्रकृति का अद्भुत चमत्कार: ${topic} 😲`,
+`${topic} आखिर इतना खास क्यों है?`
+];
 
-const tags=[topic,topic+" facts",topic+" explained","wildlife facts","nature documentary","amazing facts","educational video","animal facts"].join(", ");
+}else{
 
-const caption=`Did you know this about ${topic}? 🌍
+titles=[
+`The Amazing Secret of ${topic}! 😱`,
+`You Won't Believe This About ${topic}!`,
+`The Hidden World of ${topic}!`,
+`This Is What Makes ${topic} So Incredible!`,
+`Amazing Facts About ${topic} You Should Know!`
+];
 
-Discover something amazing today! Follow for more fascinating facts.
+}
 
-${hashtags}`;
+if(short){
+titles=titles.map(t=>t+" #Shorts");
+}
+
+const hashtags=[
+"#Wildlife",
+"#Nature",
+"#AnimalFacts",
+"#AmazingFacts",
+"#NatureDocumentary",
+"#"+(topicTag||"Nature")
+];
+
+if(short) hashtags.push("#Shorts");
+
+const description=hindi
+? `${topic} की अद्भुत दुनिया में आपका स्वागत है! 🌍
+
+इस वीडियो में जानिए ${topic} से जुड़ी रोचक बातें और प्रकृति के अनोखे रहस्य।
+
+ऐसे ही शानदार Wildlife और Nature वीडियो देखने के लिए Follow और Subscribe करें!
+
+${hashtags.join(" ")}`
+: `Discover the fascinating world of ${topic}! 🌍
+
+Explore interesting facts, incredible discoveries and the amazing secrets of nature.
+
+Subscribe and follow for more wildlife, nature and educational videos!
+
+${hashtags.join(" ")}`;
+
+const tags=[
+topic,
+topic+" facts",
+topic+" explained",
+topic+" documentary",
+"wildlife facts",
+"nature facts",
+"animal facts",
+"amazing nature",
+"educational videos",
+"nature documentary"
+].join(", ");
+
+const hook=hindi
+? `क्या आपने कभी सोचा है कि ${topic} इतना अनोखा क्यों है?`
+: `Have you ever wondered what makes ${topic} so incredible?`;
+
+const cta=hindi
+? "ऐसी ही अद्भुत जानकारियों के लिए Follow और Subscribe करें! और बताएं कि आपको सबसे रोचक क्या लगा।"
+: "Follow and subscribe for more amazing discoveries! Tell us what surprised you most.";
+
+const caption=hindi
+? `🌍 ${topic} की अद्भुत दुनिया!
+
+क्या आप इसके बारे में ये रोचक बातें जानते थे? वीडियो देखें और अपनी राय कमेंट में बताएं!
+
+${hashtags.join(" ")}`
+: `🌍 Discover the amazing world of ${topic}!
+
+Did you know these fascinating facts? Watch the video and share your thoughts in the comments!
+
+${hashtags.join(" ")}`;
 
 const data=[
 ["Platform",platform],
-["Title",title],
-["Description",description],
-["Hashtags",hashtags],
+["5 SEO Title Ideas",titles.map((t,i)=>(i+1)+". "+t).join("\n")],
+["SEO Description",description],
+["Hashtags",hashtags.join(" ")],
 ["YouTube Search Tags",tags],
-["Instagram Caption",caption]
+["Instagram Caption",caption],
+["Video Hook",hook],
+["Call To Action (CTA)",cta]
 ];
 
 finalText=data.map(x=>x[0]+"\n"+x[1]).join("\n\n");
-document.getElementById("results").innerHTML=data.map((x,i)=>`
-<h3>${x[0]}</h3>
+
+document.getElementById("results").innerHTML=
+data.map((x,i)=>`
+<h3>${escapeHTML(x[0])}</h3>
 <div class="result">${escapeHTML(x[1])}</div>
-<button class="copy" onclick="copyItem(${i})">Copy ${x[0]}</button>
+<button class="copy" onclick="copyItem(${i})">
+Copy ${escapeHTML(x[0])}
+</button>
 `).join("");
+
 document.getElementById("output").style.display="block";
+
 }
 
 function escapeHTML(s){
-return s.replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+return String(s).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
 }[c]));
 }
 
-function copyItem(i){
+async function copyItem(i){
 const blocks=document.querySelectorAll(".result");
-navigator.clipboard.writeText(blocks[i].innerText);
+await navigator.clipboard.writeText(blocks[i].innerText);
 alert("Copied!");
 }
 
-function copyAll(){
-navigator.clipboard.writeText(finalText);
+async function copyAll(){
+await navigator.clipboard.writeText(finalText);
 alert("All results copied!");
 }
 </script>
+
 </body>
 </html>
